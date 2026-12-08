@@ -10,25 +10,25 @@ resource "aws_s3_bucket" "attachments" {
 
 # DynamoDB NoSQL database with key named task_id
 resource "aws_dynamodb_table" "tasks" {
-    name            = "${var.project_name}-tasks"
-    billing_mode    = "PAY_PER_REQUEST"
-    hash_key        = "task_id"
+  name         = "${var.project_name}-tasks"
+  billing_mode = "PAY_PER_REQUEST"
+  hash_key     = "task_id"
 
-    attribute {
-      name = "task_id"
-      type = "S"
-    }
+  attribute {
+    name = "task_id"
+    type = "S"
+  }
 
-    tags = {
-        Project     = var.project_name
-        ManagedBy   = "Terraform"
-    }
+  tags = {
+    Project   = var.project_name
+    ManagedBy = "Terraform"
+  }
 }
 
 # SQS resource - Simple Query Service that holds messages until they are processed
 resource "aws_sqs_queue" "task_processing" {
   name                       = "${var.project_name}-processing-queue"
-  visibility_timeout_seconds = 30
+  visibility_timeout_seconds = 60 # 30
   message_retention_seconds  = 86400
 
   tags = {
